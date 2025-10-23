@@ -1,0 +1,35 @@
+﻿@model InscripcionesEventos.Models.Evento
+@{
+    ViewBag.Title = "Detalles";
+}
+
+<h2>Detalles del Evento</h2>
+
+<div>
+    <h4>Evento</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Carné</dt>
+        <dd>@Html.DisplayFor(model => model.Carne)</dd>
+
+        <dt>Nombre del Evento</dt>
+        <dd>@Html.DisplayFor(model => model.NombreEvento)</dd>
+
+        <dt>Fecha</dt>
+        <dd>@Model.Fecha.ToString("yyyy-MM-dd")</dd>
+
+        <dt>Lugar</dt>
+        <dd>@Html.DisplayFor(model => model.Lugar)</dd>
+
+        <dt>Nombre del Inscrito</dt>
+        <dd>@Html.DisplayFor(model => model.NombreInscrito)</dd>
+
+        <dt>Email</dt>
+        <dd>@Html.DisplayFor(model => model.Email)</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Editar", "Edit", new { id = Model.Carne }) |
+    @Html.ActionLink("Volver a la lista", "Index")
+</p>

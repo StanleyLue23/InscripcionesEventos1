@@ -1,0 +1,59 @@
+﻿@model IEnumerable<InscripcionesEventos.Models.Evento>
+@{
+    ViewBag.Title = "Lista de Eventos";
+}
+
+<h2>Lista de Eventos</h2>
+
+<p>
+    @Html.ActionLink("Crear nuevo Evento", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+@using (Html.BeginForm("Index", "Eventos", FormMethod.Get))
+{
+    <p>
+        Buscar: @Html.TextBox("buscar", Request["buscar"], new { @class = "form-control", style = "width:300px; display:inline-block;" })
+        <input type="submit" value="Filtrar" class="btn btn-default" />
+        @if (!string.IsNullOrEmpty(Request["buscar"]))
+        {
+            @Html.ActionLink("Limpiar", "Index", null, new { @class = "btn btn-link" })
+        }
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Evento</th>
+            <th>Fecha</th>
+            <th>Lugar</th>
+            <th>Inscrito</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => item.NombreEvento)</td>
+                    <td>@item.Fecha.ToString("yyyy-MM-dd")</td>
+                    <td>@Html.DisplayFor(m => item.Lugar)</td>
+                    <td>@Html.DisplayFor(m => item.NombreInscrito)</td>
+                    <td>@Html.DisplayFor(m => item.Email)</td>
+                    <td>
+                        @Html.ActionLink("Detalles", "Details", new { id = item.Carne }) |
+                        @Html.ActionLink("Editar", "Edit", new { id = item.Carne }) |
+                        @Html.ActionLink("Eliminar", "Delete", new { id = item.Carne })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="6">No hay eventos registrados.</td></tr>
+        }
+    </tbody>
+</table>
